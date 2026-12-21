@@ -403,6 +403,6 @@ window.claude?.hot?.snapshot?.(()=>S);
 rWords();rPat();rDaily();tab();
 }
 </script>
-<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{})</script>
 </body>
 </html>
