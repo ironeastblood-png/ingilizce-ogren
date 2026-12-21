@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İngilizce öğren</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#e63946">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Türkçe konuşanlar için İngilizce öğrenme uygulaması, üç bölümlü. Kelimeler bölümünde konulara ayrılmış resimli kelime kartları (resim, Türkçesi, İngilizcesi), Kalıplar bölümünde kelime seçerek cümle kalıplarından yeni cümleler üretme, Günlük cümleler bölümünde hazır cümleler ve sesli okuma, Seviye testi bölümünde A1-C2 seviye listesi ve 30 soruluk seviye belirleme sınavı, Oyun bölümünde uçuşan sabun köpüğü balonlarından resme uyan kelimeyi seçme oyunu ve karışık kelimelerden İngilizce cümle kurma oyunu, Yazma bölümünde günlük süre hedefli, eksik dakikaları ertesi güne devreden ve önden gitmeye izin veren defter yazma planı ve harf harf kontrol eden yazım testi var. Resimli sözlük ve konuşma kılavuzu benzeri.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff8ec,#14213d);--ink:light-dark(#14213d,#fff8ec);--card:light-dark(#fff,#1d2d52);--main:#e63946;--sup:light-dark(#1d3557,#a8dadc);--acc:#ffb703;--ok:#2a9d8f;--line:light-dark(#eadcc2,#2c3f6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--main);color:#fff;padding:20px 16px 60px}
+header>div,main{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:0 0 4px;font-weight:900}
+header p{margin:0}
+main{padding:0 16px 40px;margin-top:-40px}
+nav{display:flex;flex-wrap:wrap;gap:6px;background:var(--card);border-radius:18px;padding:6px;box-shadow:0 6px 20px rgba(0,0,0,.12);margin-bottom:16px}
+nav button{flex:1 1 30%;border:0;background:none;color:var(--ink);font:inherit;font-weight:800;min-height:52px;border-radius:13px;cursor:pointer;line-height:1.1}
+nav button[aria-selected=true]{background:var(--sup);color:var(--bg)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;width:100%}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:12px}
+.chips button{flex:none;border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;min-height:44px;padding:0 14px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14213d}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.w{background:var(--card);border-radius:20px;padding:16px 8px 14px;text-align:center;border:0;color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.08);border-bottom:6px solid var(--acc)}
+.w .e{font-size:64px;line-height:1.1;display:block}
+.w .t{display:block;font-weight:700;margin-top:6px}
+.w .n{display:block;font-size:22px;font-weight:900;color:var(--main)}
+.count{font-size:14px;opacity:.75;margin:0 0 10px}
+.p{background:var(--card);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.p h3{margin:0 0 2px;font-size:20px;color:var(--sup)}
+.p .tm{opacity:.75;margin:0 0 10px;font-size:15px}
+.out{background:var(--bg);border-radius:14px;padding:14px;margin-top:10px;display:flex;gap:12px;align-items:center}
+.out div{flex:1}
+.out .en{font-size:22px;font-weight:900;color:var(--main);line-height:1.2}
+.out .trs{font-weight:700}
+.sp{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:var(--acc);color:#14213d;font-size:20px;cursor:pointer}
+.ph{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;border-left:6px solid var(--ok)}
+.ph div{flex:1}.ph .trs{font-weight:700}.ph .en{font-size:19px;font-weight:900;color:var(--main)}
+.ph .sp{width:44px;height:44px}
+h2{font-size:24px;margin:18px 0 10px}
+.btn{min-height:52px;border:0;border-radius:14px;font:inherit;font-weight:800;cursor:pointer;background:var(--main);color:#fff;padding:0 22px;width:100%;margin-top:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.opt{min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:inherit;font-weight:700;cursor:pointer;padding:8px}
+.opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--main);color:#fff;border-color:var(--main)}
+.msg{font-weight:800;min-height:26px;margin-top:10px}
+.bar{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:10px}.bar i{display:block;height:100%;background:var(--acc)}
+.lvl{display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.lvl b{display:grid;place-items:center;height:48px;border-radius:12px;color:#fff;font-size:20px}
+.lvl.me{background:color-mix(in srgb,var(--acc) 25%,transparent);border-radius:12px;padding-inline:8px}
+.big2{font-size:clamp(48px,10vw,80px);font-weight:900;color:var(--main);line-height:1}
+.gst{display:flex;flex-wrap:wrap;gap:8px 16px;font-weight:700;margin-bottom:10px}
+.slot{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tile{min-height:48px;padding:0 16px;border-radius:12px;border:0;border-bottom:4px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:18px;font-weight:800;cursor:pointer}
+.slot .tile{background:var(--sup);color:var(--bg);border-bottom-color:transparent}
+.tile.used{visibility:hidden}
+.gb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.gb .btn{padding:0 6px}
+#sky{position:relative;height:min(58vh,440px);border-radius:18px;overflow:hidden;background:linear-gradient(light-dark(#bde0fe,#0b1a33),light-dark(#e8f4ff,#1d2d52))}
+.bub{position:absolute;width:var(--d);height:var(--d);border-radius:50%;border:0;display:grid;place-items:center;font:inherit;font-weight:900;font-size:clamp(14px,3.6vw,18px);color:#14213d;cursor:pointer;padding:6px;line-height:1.1;text-align:center;
+background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,.35) 18%,rgba(173,216,255,.35) 55%,rgba(255,183,3,.35) 85%,rgba(230,57,70,.35));box-shadow:inset 0 0 14px rgba(255,255,255,.8),0 4px 14px rgba(0,0,0,.12)}
+:root[data-theme=dark] .bub{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bub{color:#fff}}
+.bub.pop{transform:scale(1.4);opacity:0;transition:.25s}.bub.no{animation:sh .3s}
+@keyframes sh{25%{translate:-6px}75%{translate:6px}}
+.pic{text-align:center;margin-top:10px}.pic #bem{font-size:84px;line-height:1;display:block}.pic #btr{font-weight:800;font-size:18px;opacity:.8}
+@media(prefers-reduced-motion:reduce){.bub.pop{transition:none}.bub.no{animation:none}}
+.yi{display:flex;gap:10px;align-items:flex-start;padding:10px;border-radius:12px;cursor:pointer;border-top:1px solid var(--line)}
+.yi input{width:24px;height:24px;min-height:0;flex:none;margin-top:3px;accent-color:var(--ok)}
+.yi.done{opacity:.55}.yi.done b{text-decoration:line-through}
+.yh{margin:16px 0 4px;color:var(--main);font-size:18px}
+.dr{color:var(--main);text-decoration:underline}.dg{color:var(--ok)}
+[hidden]{display:none!important}
+footer{text-align:center;font-size:14px;opacity:.7;padding:10px 16px}
+</style>
+</head>
+<body>
+<header><div>
+<h1>İngilizce öğren</h1>
+<p>Kelimeler, cümle kalıpları ve günlük cümleler. Her şeye dokununca sesli okunur.</p>
+</div></header>
+<main>
+<nav role="tablist">
+<button id="t-words" role="tab" aria-selected="true">1. Kelimeler</button>
+<button id="t-pat" role="tab" aria-selected="false">2. Kalıplar</button>
+<button id="t-daily" role="tab" aria-selected="false">3. Günlük cümleler</button>
+<button id="t-test" role="tab" aria-selected="false">4. Seviye testi</button>
+<button id="t-game" role="tab" aria-selected="false">5. Oyun</button>
+<button id="t-yaz" role="tab" aria-selected="false">6. Yazma</button>
+</nav>
+
+<section id="v-words">
+<input id="search" placeholder="Kelime ara (Türkçe ya da İngilizce)...">
+<div class="chips" id="wcats" style="margin-top:12px"></div>
+<p class="count" id="wcount"></p>
+<div class="grid" id="wgrid"></div>
+</section>
+
+<section id="v-pat" hidden>
+<p class="count">Bir kalıp seç, kutudan kelimeyi değiştir; yeni cümle anında oluşur.</p>
+<div id="plist"></div>
+</section>
+
+<section id="v-daily" hidden>
+<div class="chips" id="dcats"></div>
+<div id="dlist"></div>
+</section>
+<section id="v-test" hidden>
+<div class="p"><h3>İngilizce seviyeleri</h3><p class="tm">En alttan en üste 6 seviye vardır. Uluslararası adı: CEFR.</p><div id="lv"></div></div>
+<div class="p" id="tstart"><h3>Beni test et</h3><p class="tm">30 soru: her seviyeden 5 soru, kolaydan zora. Yaklaşık 10 dakika. Sonunda seviyeni gösteririm.</p><button class="btn" id="tgo">Teste başla</button><div id="hist"></div></div>
+<div class="p" id="tq" hidden><div class="bar"><i id="tbar"></i></div><p class="tm" id="tinfo"></p><div class="en" id="tquest" style="font-size:22px;font-weight:800;margin-bottom:12px"></div><div class="opts" id="topts"></div><div class="msg" id="tmsg"></div><button class="btn" id="tnext" hidden>Sonraki soru →</button></div>
+<div class="p" id="tres" hidden></div>
+</section>
+<section id="v-game" hidden>
+<div class="p" id="bstart"><h3>Balon oyunu</h3><p class="tm">Altta bir resim çıkar. Yukarıda uçuşan balonlardan doğru İngilizce kelimeye dokun. 60 saniye! Doğru: +10, seri bonusu, yanlış: −5.</p>
+<div class="gst"><span>En yüksek puan: <b id="bhi">0</b></span></div>
+<label for="bcat" style="font-weight:700">Konu</label><select id="bcat" style="margin:6px 0 4px"></select>
+<button class="btn" id="bplay">Oyna</button></div>
+<div class="p" id="bbox" hidden>
+<div class="gst"><span>Puan: <b id="bsc">0</b></span><span>Süre: <b id="btime">60</b> sn</span><span>Seri: <b id="bstk">0</b></span></div>
+<div id="sky"></div>
+<div class="pic"><span id="bem"></span><span id="btr"></span></div>
+<div class="msg" id="bmsg" style="text-align:center"></div>
+</div>
+<div class="p" id="bover" hidden></div>
+<div class="p" id="gstart"><h3>Cümle kurma oyunu</h3><p class="tm">Türkçe cümleyi gör, İngilizce kelimelere doğru sırayla dokun. Her doğru cümle puan kazandırır, 3 canın var. İlerledikçe cümleler uzar.</p>
+<div class="gst"><span>En yüksek puan: <b id="ghi">0</b></span><span>Kurulan cümle: <b id="gtot">0</b></span></div><button class="btn" id="gplay">Oyna</button></div>
+<div class="p" id="gbox" hidden>
+<div class="gst"><span>Puan: <b id="gsc">0</b></span><span>Seviye: <b id="glv">1</b></span><span>Seri: <b id="gstk">0</b></span><span id="glife"></span></div>
+<p class="tm">Bu cümleyi İngilizce kur:</p><div style="font-size:22px;font-weight:800;margin-bottom:12px" id="gtr"></div>
+<div class="slot" id="gans"></div><div class="tiles" id="gtiles"></div>
+<div class="msg" id="gmsg"></div>
+<div class="gb"><button class="btn" id="gundo" style="background:var(--sup);color:var(--bg)">Geri al</button><button class="btn" id="ghint" style="background:var(--acc);color:#14213d">İpucu (−5)</button><button class="btn" id="gok" style="background:var(--ok)">Kontrol et</button></div>
+<button class="btn" id="gnext" hidden>Sonraki cümle →</button>
+</div>
+<div class="p" id="gover" hidden></div>
+</section>
+<section id="v-yaz" hidden>
+<div class="p"><h3>Yazma planım</h3><p class="tm" id="ydate"></p>
+<div id="yplan"></div>
+<div class="bar"><i id="ybar"></i></div>
+<div class="gst"><span>Bugün çalıştığın: <b id="ytime">00:00</b></span><span>Biten madde: <b id="ycnt">0</b></span></div>
+<div class="gb"><button class="btn" id="ytgo" style="background:var(--ok)">Süreyi başlat</button><button class="btn" id="ymore" style="background:var(--acc);color:#14213d">+ Sonraki günü ekle</button><button class="btn" id="ycopy" style="background:var(--sup);color:var(--bg)">Listeyi kopyala</button></div>
+<label style="display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:700">Günlük hedef <select id="ygoal" style="width:auto"><option>15</option><option>20</option><option>25</option><option>30</option></select> dakika</label>
+<div id="ylist"></div></div>
+<div class="p"><h3>Yazım testi</h3><p class="tm">Kelimeyi ya da cümleyi dinle, İngilizcesini yaz. Yanlış harfler kırmızı gösterilir. Özellikle zor yazılan kelimeler: night, girl, write, know, through...</p>
+<label for="ymode" style="font-weight:700">Ne çalışmak istersin?</label>
+<select id="ymode" style="margin:6px 0 10px"><option value="z">Zor yazılan kelimeler</option><option value="k">Bütün kelimeler</option><option value="c">Günlük cümleler</option></select>
+<div style="font-size:22px;font-weight:800" id="yq"></div><p class="tm" id="yrule"></p>
+<form id="yform" class="gb" style="grid-template-columns:minmax(0,1fr) auto"><input id="yin" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="İngilizce yaz..."><button class="btn" style="margin:0;background:var(--ok);width:auto">Kontrol</button></form>
+<div class="msg" id="ymsg"></div><div id="ydiff" style="font-size:24px;font-weight:900;letter-spacing:1px"></div>
+<div class="gb"><button class="btn" id="ysay" style="background:var(--acc);color:#14213d">🔊 Dinle</button><button class="btn" id="yshow" style="background:var(--sup);color:var(--bg)">Göster</button><button class="btn" id="ynext">Sonraki →</button></div>
+<div class="gst" style="margin-top:12px"><span>Doğru: <b id="yok">0</b></span><span>Yanlış: <b id="ybad">0</b></span></div></div>
+</section>
+</main>
+<footer>Sesler tarayıcının İngilizce sesiyle okunur.</footer>
+
+<script>
+{
+/* emoji|türkçe|english ; */
+const WD={
+"Meyveler":"🍈|kavun|melon;🍉|karpuz|watermelon;🍎|elma|apple;🍐|armut|pear;🍊|portakal|orange;🍋|limon|lemon;🍌|muz|banana;🍇|üzüm|grapes;🍓|çilek|strawberry;🍒|kiraz|cherry;🍑|şeftali|peach;🍍|ananas|pineapple;🥭|mango|mango;🥝|kivi|kiwi;🫐|yaban mersini|blueberry;🥥|hindistan cevizi|coconut;🍑|kayısı|apricot;🍇|erik|plum;🍎|nar|pomegranate;🍈|incir|fig;🍊|mandalina|tangerine;🍋|greyfurt|grapefruit",
+"Sebzeler":"🍅|domates|tomato;🥒|salatalık|cucumber;🥕|havuç|carrot;🥔|patates|potato;🧅|soğan|onion;🧄|sarımsak|garlic;🌶️|biber|pepper;🫑|dolmalık biber|bell pepper;🍆|patlıcan|eggplant;🥦|brokoli|broccoli;🥬|marul|lettuce;🌽|mısır|corn;🍄|mantar|mushroom;🫛|bezelye|peas;🥬|ıspanak|spinach;🥬|lahana|cabbage;🫘|fasulye|beans;🥕|turp|radish;🥒|kabak|zucchini;🧅|pırasa|leek",
+"Yiyecekler":"🍞|ekmek|bread;🧀|peynir|cheese;🥚|yumurta|egg;🥩|et|meat;🍗|tavuk|chicken;🐟|balık|fish;🍚|pirinç|rice;🍝|makarna|pasta;🍲|çorba|soup;🥗|salata|salad;🍕|pizza|pizza;🍔|hamburger|hamburger;🍟|patates kızartması|french fries;🥪|sandviç|sandwich;🧈|tereyağı|butter;🍯|bal|honey;🫒|zeytin|olive;🥜|fıstık|peanut;🍰|pasta (tatlı)|cake;🍪|kurabiye|cookie;🍫|çikolata|chocolate;🍦|dondurma|ice cream;🧂|tuz|salt;🍬|şeker|candy;🥣|kahvaltı|breakfast;🍽️|akşam yemeği|dinner;🥙|öğle yemeği|lunch;🥐|poğaça|pastry",
+"İçecekler":"💧|su|water;🍵|çay|tea;☕|kahve|coffee;🥛|süt|milk;🧃|meyve suyu|juice;🥤|gazlı içecek|soda;🍋|limonata|lemonade;🥛|ayran|yogurt drink;🍺|bira|beer;🍷|şarap|wine;🧋|soğuk çay|iced tea;🍫|sıcak çikolata|hot chocolate;🧊|buz|ice;🥤|pipet|straw;🫖|demlik|teapot",
+"Hayvanlar":"🐶|köpek|dog;🐱|kedi|cat;🐦|kuş|bird;🐟|balık|fish;🐴|at|horse;🐄|inek|cow;🐑|koyun|sheep;🐐|keçi|goat;🐔|tavuk|hen;🐓|horoz|rooster;🦆|ördek|duck;🐭|fare|mouse;🐰|tavşan|rabbit;🐻|ayı|bear;🦁|aslan|lion;🐯|kaplan|tiger;🐘|fil|elephant;🐒|maymun|monkey;🦊|tilki|fox;🐺|kurt|wolf;🐍|yılan|snake;🐢|kaplumbağa|turtle;🦋|kelebek|butterfly;🐝|arı|bee;🐜|karınca|ant;🕷️|örümcek|spider;🦒|zürafa|giraffe;🐫|deve|camel;🐬|yunus|dolphin;🦈|köpek balığı|shark",
+"Aile ve insanlar":"👩|anne|mother;👨|baba|father;👦|erkek kardeş|brother;👧|kız kardeş|sister;👵|büyükanne|grandmother;👴|büyükbaba|grandfather;👶|bebek|baby;🧒|çocuk|child;👦|oğul|son;👧|kız evlat|daughter;👨|amca / dayı|uncle;👩|teyze / hala|aunt;🧑|kuzen|cousin;💑|eş|spouse;🤵|koca|husband;👰|karı|wife;🧑‍🤝‍🧑|arkadaş|friend;🏘️|komşu|neighbor;👨|adam|man;👩|kadın|woman;👪|aile|family",
+"Vücut":"🗣️|baş|head;👁️|göz|eye;👂|kulak|ear;👃|burun|nose;👄|ağız|mouth;🦷|diş|tooth;👅|dil|tongue;💇|saç|hair;🤚|el|hand;☝️|parmak|finger;💪|kol|arm;🦵|bacak|leg;🦶|ayak|foot;🦴|kemik|bone;❤️|kalp|heart;🫁|akciğer|lungs;🧠|beyin|brain;🙂|yüz|face;🫃|karın|stomach;🔙|sırt|back;🧔|sakal|beard;🦒|boyun|neck",
+"Ev":"🏠|ev|house;🚪|kapı|door;🪟|pencere|window;🛏️|yatak|bed;🪑|sandalye|chair;🛋️|kanepe|sofa;🍳|mutfak|kitchen;🛁|banyo|bathroom;🚽|tuvalet|toilet;🚿|duş|shower;🔑|anahtar|key;💡|lamba|lamp;📺|televizyon|television;🧊|buzdolabı|fridge;🪞|ayna|mirror;🧹|süpürge|broom;🗑️|çöp kutusu|trash can;🪴|bitki|plant;🧺|çamaşır|laundry;🏡|bahçe|garden;🪜|merdiven|stairs;🧱|duvar|wall;🏢|apartman|apartment;🛗|asansör|elevator",
+"Mutfak eşyaları":"🍽️|tabak|plate;🥄|kaşık|spoon;🍴|çatal|fork;🔪|bıçak|knife;🥛|bardak|glass;☕|fincan|cup;🥣|kase|bowl;🍳|tava|pan;🍲|tencere|pot;🫖|çaydanlık|kettle;🧂|tuzluk|salt shaker;🧻|peçete|napkin;♨️|fırın|oven;🧽|sünger|sponge",
+"Giysiler":"👕|tişört|t-shirt;👔|gömlek|shirt;👖|pantolon|trousers;👗|elbise|dress;🩳|şort|shorts;🧥|mont|coat;🧶|kazak|sweater;👟|spor ayakkabı|sneakers;👞|ayakkabı|shoes;🥾|bot|boots;🧦|çorap|socks;🧢|şapka|hat;🧣|atkı|scarf;🧤|eldiven|gloves;👜|çanta|bag;👓|gözlük|glasses;⌚|saat|watch;💍|yüzük|ring;🩲|iç çamaşırı|underwear;👙|mayo|swimsuit",
+"Renkler":"🔴|kırmızı|red;🔵|mavi|blue;🟢|yeşil|green;🟡|sarı|yellow;🟠|turuncu|orange;🟣|mor|purple;🟤|kahverengi|brown;⚫|siyah|black;⚪|beyaz|white;🩶|gri|gray;🩷|pembe|pink;🥇|altın rengi|gold",
+"Sayılar":"0️⃣|sıfır|zero;1️⃣|bir|one;2️⃣|iki|two;3️⃣|üç|three;4️⃣|dört|four;5️⃣|beş|five;6️⃣|altı|six;7️⃣|yedi|seven;8️⃣|sekiz|eight;9️⃣|dokuz|nine;🔟|on|ten;🔢|on bir|eleven;🔢|on iki|twelve;🔢|yirmi|twenty;🔢|otuz|thirty;🔢|kırk|forty;🔢|elli|fifty;💯|yüz|one hundred;🔢|bin|one thousand;🔢|milyon|million",
+"Zaman":"📅|gün|day;🗓️|hafta|week;📆|ay|month;🎆|yıl|year;⏰|saat|hour;⏱️|dakika|minute;☀️|bugün|today;⏭️|yarın|tomorrow;⏮️|dün|yesterday;🌅|sabah|morning;🌇|akşam|evening;🌙|gece|night;🕛|öğlen|noon;⌛|şimdi|now;🔜|sonra|later;🗓️|Pazartesi|Monday;🗓️|Salı|Tuesday;🗓️|Çarşamba|Wednesday;🗓️|Perşembe|Thursday;🗓️|Cuma|Friday;🗓️|Cumartesi|Saturday;🗓️|Pazar|Sunday",
+"Hava ve doğa":"☀️|güneş|sun;🌙|ay|moon;⭐|yıldız|star;☁️|bulut|cloud;🌧️|yağmur|rain;❄️|kar|snow;🌬️|rüzgar|wind;⛈️|fırtına|storm;🌈|gökkuşağı|rainbow;🔥|sıcak|hot;🥶|soğuk|cold;🌳|ağaç|tree;🌸|çiçek|flower;🌿|çimen|grass;⛰️|dağ|mountain;🌊|deniz|sea;🏞️|nehir|river;🏝️|ada|island;🏖️|plaj|beach;🌲|orman|forest;🪨|taş|stone;🌍|dünya|earth;🍂|sonbahar|autumn;🌱|ilkbahar|spring;🏖️|yaz|summer;⛄|kış|winter",
+"Şehir ve sokak":"🏙️|şehir|city;🛣️|sokak|street;🛤️|cadde|avenue;🚦|trafik ışığı|traffic light;🚸|yaya geçidi|crosswalk;🏥|hastane|hospital;🏫|okul|school;🏦|banka|bank;🏪|market|market;🛒|süpermarket|supermarket;💊|eczane|pharmacy;🍽️|restoran|restaurant;☕|kafe|cafe;🏨|otel|hotel;🏛️|müze|museum;🕌|cami|mosque;⛪|kilise|church;🌳|park|park;🏬|alışveriş merkezi|mall;📮|postane|post office;👮|polis karakolu|police station;🅿️|otopark|parking lot;🚏|otobüs durağı|bus stop;🌉|köprü|bridge;⛽|benzin istasyonu|gas station;🏟️|stadyum|stadium;🎬|sinema|cinema;📚|kütüphane|library;🥖|fırın|bakery",
+"Ulaşım":"🚗|araba|car;🚌|otobüs|bus;🚕|taksi|taxi;🚆|tren|train;🚇|metro|subway;✈️|uçak|airplane;🚢|gemi|ship;⛴️|vapur|ferry;🚲|bisiklet|bicycle;🏍️|motosiklet|motorcycle;🚚|kamyon|truck;🚑|ambulans|ambulance;🚓|polis arabası|police car;🛫|havalimanı|airport;🚉|istasyon|station;🎫|bilet|ticket;🧳|bavul|suitcase;🛂|pasaport|passport;🗺️|harita|map;⬅️|sol|left;➡️|sağ|right;⬆️|düz|straight",
+"Meslekler":"👨‍⚕️|doktor|doctor;👩‍⚕️|hemşire|nurse;👩‍🏫|öğretmen|teacher;👨‍🍳|aşçı|cook;👮|polis|police officer;🧑‍🚒|itfaiyeci|firefighter;👨‍🔧|tamirci|mechanic;👷|inşaat işçisi|builder;🧑‍🌾|çiftçi|farmer;🧑‍💻|yazılımcı|programmer;🧑‍⚖️|avukat|lawyer;🧑‍✈️|pilot|pilot;🧑‍🎨|ressam|painter;💇|kuaför|hairdresser;🧑‍💼|müdür|manager;🛒|kasiyer|cashier;🚕|şoför|driver;🦷|diş hekimi|dentist;🧑‍🍳|garson|waiter;🧑‍🎓|öğrenci|student",
+"Okul ve iş":"📚|kitap|book;📓|defter|notebook;✏️|kalem|pencil;🖊️|tükenmez kalem|pen;📏|cetvel|ruler;🎒|okul çantası|backpack;🖥️|bilgisayar|computer;📱|telefon|phone;📧|e-posta|email;📄|kağıt|paper;📋|toplantı|meeting;💼|iş|job;🏢|ofis|office;💰|maaş|salary;📝|sınav|exam;🧮|matematik|math;🗂️|dosya|file;🖨️|yazıcı|printer",
+"Duygular":"😀|mutlu|happy;😢|üzgün|sad;😠|kızgın|angry;😨|korkmuş|scared;😴|yorgun|tired;😲|şaşkın|surprised;🤒|hasta|sick;😋|aç|hungry;🥤|susamış|thirsty;😎|sakin|calm;😟|endişeli|worried;🥰|aşık|in love;😳|utangaç|shy;🤩|heyecanlı|excited;😐|sıkılmış|bored;🤗|minnettar|grateful",
+"Sıfatlar":"🐘|büyük|big;🐭|küçük|small;📏|uzun|long;✂️|kısa|short;🆕|yeni|new;🏚️|eski|old;😍|güzel|beautiful;👍|iyi|good;👎|kötü|bad;⚡|hızlı|fast;🐢|yavaş|slow;💸|pahalı|expensive;🪙|ucuz|cheap;🧼|temiz|clean;🧦|kirli|dirty;🧩|kolay|easy;🧗|zor|difficult;🏋️|ağır|heavy;🪶|hafif|light;🌑|karanlık|dark;🔊|gürültülü|noisy;🤫|sessiz|quiet;💪|güçlü|strong;🙂|nazik|kind",
+"Fiiller":"🚶|gitmek|go;👋|gelmek|come;🍽️|yemek|eat;🥤|içmek|drink;😴|uyumak|sleep;💼|çalışmak|work;📖|okumak|read;✍️|yazmak|write;🗣️|konuşmak|speak;👂|dinlemek|listen;👀|görmek|see;📺|izlemek|watch;🏃|koşmak|run;🚶|yürümek|walk;🏊|yüzmek|swim;🛒|satın almak|buy;💸|satmak|sell;🎁|vermek|give;✋|almak|take;🧑‍🍳|pişirmek|cook;🧼|yıkamak|wash;🚪|açmak|open;🔒|kapatmak|close;🧠|düşünmek|think;🤔|bilmek|know;📚|öğrenmek|learn;🎓|öğretmek|teach;🤝|yardım etmek|help;❤️|sevmek|love;🙏|istemek|want;🔎|aramak|look for;📞|telefon etmek|call;⏳|beklemek|wait;🎮|oynamak|play;🎶|şarkı söylemek|sing;💃|dans etmek|dance;🚗|sürmek|drive;🧳|seyahat etmek|travel;🛏️|uyanmak|wake up;🪑|oturmak|sit",
+"Spor ve hobiler":"⚽|futbol|football;🏀|basketbol|basketball;🎾|tenis|tennis;🏐|voleybol|volleyball;🏊|yüzme|swimming;🚴|bisiklet sürme|cycling;🎣|balık tutma|fishing;🎸|gitar|guitar;🎹|piyano|piano;🎨|resim yapma|painting;📷|fotoğrafçılık|photography;♟️|satranç|chess;🎮|video oyunu|video game;🧘|yoga|yoga;🏕️|kamp|camping;🎬|film|movie;🎵|müzik|music",
+"Sağlık":"🏥|hastane|hospital;💊|ilaç|medicine;🤕|ağrı|pain;🤒|ateş|fever;🤧|soğuk algınlığı|cold;😷|grip|flu;🤢|mide bulantısı|nausea;🩹|yara bandı|bandage;💉|iğne|injection;🩺|muayene|checkup;🦷|diş ağrısı|toothache;🧠|baş ağrısı|headache;🚑|acil|emergency;📋|reçete|prescription;🌡️|termometre|thermometer",
+"Alışveriş ve para":"💵|para|money;💳|kredi kartı|credit card;🪙|bozuk para|coin;🧾|fiş|receipt;🏷️|fiyat|price;🏷️|indirim|discount;🛍️|poşet|bag;🛒|sepet|basket;💰|nakit|cash;🏧|bankamatik|ATM;📦|paket|package;🔄|iade|refund;📏|beden|size"
+};
+const words=Object.entries(WD).map(([c,s])=>[c,s.split(";").map(x=>x.split("|"))]);
+
+/* Kalıplar: [başlık, açıklama, en şablonu, tr şablonu, kelime listesi anahtarı] */
+const SL={
+v:[["swim","yüzmek"],["cook","yemek pişirmek"],["drive","araba sürmek"],["speak English","İngilizce konuşmak"],["help you","sana yardım etmek"],["go home","eve gitmek"],["eat something","bir şey yemek"],["drink water","su içmek"],["sleep","uyumak"],["work","çalışmak"],["learn English","İngilizce öğrenmek"],["buy a ticket","bilet almak"],["call my mother","annemi aramak"],["watch a movie","film izlemek"],["travel","seyahat etmek"],["play football","futbol oynamak"],["read this book","bu kitabı okumak"],["open the window","pencereyi açmak"],["wait here","burada beklemek"],["sit down","oturmak"],["go to the hospital","hastaneye gitmek"],["see a doctor","doktora görünmek"],["pay by card","kartla ödemek"],["come with you","seninle gelmek"]],
+n:[["water","su"],["a coffee","bir kahve"],["tea","çay"],["bread","ekmek"],["a ticket","bir bilet"],["a taxi","bir taksi"],["a doctor","bir doktor"],["help","yardım"],["money","para"],["a room","bir oda"],["the menu","menü"],["a bag","bir poşet"],["a phone charger","bir telefon şarjı"],["the bill","hesap"],["a map","bir harita"],["medicine","ilaç"],["a new phone","yeni bir telefon"],["a car","bir araba"]],
+p:[["the toilet","tuvalet"],["the hospital","hastane"],["the bus stop","otobüs durağı"],["the station","istasyon"],["the airport","havalimanı"],["the pharmacy","eczane"],["the hotel","otel"],["the bank","banka"],["the market","market"],["the exit","çıkış"],["the beach","plaj"],["the museum","müze"],["the police station","karakol"]],
+a:[["happy","mutlu"],["tired","yorgun"],["hungry","aç"],["thirsty","susamış"],["sick","hasta"],["busy","meşgul"],["ready","hazır"],["late","geç kalmış"],["cold","üşümüş"],["bored","sıkılmış"],["sad","üzgün"],["lost","kaybolmuş"]]
+};
+const PT=[
+["İstek","I want to ...","I want to {x}.","{x} istiyorum.","v"],
+["İstek (nesne)","I want ...","I want {x}.","{x} istiyorum.","n"],
+["Kibar istek","I would like ...","I would like {x}, please.","{x} rica ediyorum.","n"],
+["Kibar istek (eylem)","I would like to ...","I would like to {x}.","{x} isterim.","v"],
+["İhtiyaç","I need ...","I need {x}.","{x} lazım. / {x} ihtiyacım var.","n"],
+["İhtiyaç (eylem)","I need to ...","I need to {x}.","{x} gerekiyor.","v"],
+["Yapabilmek","I can ...","I can {x}.","Ben şunu yapabilirim: {x}.","v"],
+["Yapamamak","I can't ...","I can't {x}.","Ben şunu yapamam: {x}.","v"],
+["Ben yapabilir miyim?","Can I ...?","Can I {x}?","{x} için izin var mı? (…-ebilir miyim?)","v"],
+["Sen yapabilir misin?","Can you ...?","Can you {x}?","Şunu yapabilir misin: {x}?","v"],
+["Rica","Could you ..., please?","Could you {x}, please?","Lütfen şunu yapar mısınız: {x}?","v"],
+["Zorunluluk","I have to ...","I have to {x}.","{x} zorundayım.","v"],
+["Gereklilik","I should ...","I should {x}.","{x} lazım. (…-meliyim)","v"],
+["Gelecek plan","I am going to ...","I am going to {x}.","{x} niyetindeyim. (…-eceğim)","v"],
+["Gelecek","I will ...","I will {x}.","Ben şunu yapacağım: {x}.","v"],
+["Sevmek","I like to ...","I like to {x}.","{x} hoşuma gider.","v"],
+["Sevmemek","I don't like to ...","I don't like to {x}.","{x} hoşuma gitmez.","v"],
+["Teklif","Do you want to ...?","Do you want to {x}?","{x} ister misin?","v"],
+["Öneri","Let's ...","Let's {x}!","Haydi: {x}!","v"],
+["Deneme","I am trying to ...","I am trying to {x}.","{x} için uğraşıyorum.","v"],
+["Bilmek","I know how to ...","I know how to {x}.","{x} biliyorum (nasıl yapıldığını).","v"],
+["Unutmak","I forgot to ...","I forgot to {x}.","{x} unuttum.","v"],
+["Üzere olmak","I am about to ...","I'm about to {x}.","{x} üzereyim.","v"],
+["Sahip olmak","Do you have ...?","Do you have {x}?","{x} var mı?","n"],
+["Sahibim","I have ...","I have {x}.","{x} var. (Bende …)","n"],
+["Fiyat","How much is ...?","How much is {x}?","{x} ne kadar?","n"],
+["Nerede?","Where is ...?","Where is {x}?","{x} nerede?","p"],
+["Nasıl giderim?","How can I get to ...?","How can I get to {x}?","{x} nasıl gidebilirim?","p"],
+["Uzak mı?","Is ... far from here?","Is {x} far from here?","{x} buradan uzak mı?","p"],
+["Arıyorum","I am looking for ...","I am looking for {x}.","{x} arıyorum.","p"],
+["Durum","I am ...","I am {x}.","Ben {x}.","a"],
+["Durum değil","I am not ...","I am not {x}.","Ben {x} değilim.","a"],
+["Soru","Are you ...?","Are you {x}?","{x} misin?","a"],
+["Hissetmek","I feel ...","I feel {x}.","Kendimi {x} hissediyorum.","a"]
+];
+
+/* Günlük cümleler: kategori -> "tr|en;..." */
+const DL={
+"Selamlaşma":"Merhaba!|Hello!;Selam!|Hi!;Günaydın!|Good morning!;İyi günler!|Good afternoon!;İyi akşamlar!|Good evening!;İyi geceler!|Good night!;Nasılsın?|How are you?;İyiyim, teşekkürler. Ya sen?|I'm fine, thanks. And you?;İyi misin?|Are you okay?;Ne var ne yok?|What's up?;Uzun zaman oldu!|Long time no see!;Tanıştığıma memnun oldum.|Nice to meet you.;Görüşürüz!|See you!;Yarın görüşürüz.|See you tomorrow.;Hoşça kal!|Goodbye!;Kendine iyi bak.|Take care.;İyi yolculuklar!|Have a good trip!;İyi eğlenceler!|Have fun!",
+"Tanışma":"Adın ne?|What's your name?;Benim adım Ali.|My name is Ali.;Nerelisin?|Where are you from?;Türkiye'denim.|I'm from Turkey.;Kaç yaşındasın?|How old are you?;Ne iş yapıyorsun?|What do you do?;Nerede yaşıyorsun?|Where do you live?;İstanbul'da yaşıyorum.|I live in Istanbul.;Evli misin?|Are you married?;Çocuğun var mı?|Do you have children?;Hobilerin neler?|What are your hobbies?;Biraz İngilizce konuşuyorum.|I speak a little English.",
+"Kibarlık":"Teşekkür ederim.|Thank you.;Çok teşekkürler.|Thank you very much.;Rica ederim.|You're welcome.;Lütfen.|Please.;Özür dilerim.|I'm sorry.;Affedersiniz.|Excuse me.;Sorun değil.|No problem.;Önemli değil.|It's okay.;Bir dakika lütfen.|Just a moment, please.;Tabii ki.|Of course.;Yardımınız için teşekkürler.|Thanks for your help.",
+"Anlamadığında":"Anlamadım.|I don't understand.;Tekrar eder misiniz?|Can you repeat that?;Daha yavaş konuşur musunuz?|Can you speak more slowly?;Bu ne demek?|What does this mean?;İngilizcede nasıl denir?|How do you say it in English?;Bunu yazar mısınız?|Can you write it down?;Türkçe konuşuyor musunuz?|Do you speak Turkish?;Bilmiyorum.|I don't know.;Emin değilim.|I'm not sure.",
+"Yol sorma":"Buraya nasıl gidebilirim?|How can I get here?;... nerede?|Where is ...?;En yakın eczane nerede?|Where is the nearest pharmacy?;Tuvalet nerede?|Where is the toilet?;Uzak mı?|Is it far?;Yürüyerek gidilir mi?|Can I walk there?;Düz gidin.|Go straight.;Sola dönün.|Turn left.;Sağa dönün.|Turn right.;Köşede.|It's on the corner.;Bana haritada gösterir misiniz?|Can you show me on the map?;Kayboldum.|I'm lost.;Bu otobüs merkeze gider mi?|Does this bus go to the center?;Nerede inmeliyim?|Where should I get off?",
+"Alışveriş":"Bu ne kadar?|How much is this?;Çok pahalı.|It's too expensive.;İndirim var mı?|Is there a discount?;Bunu nereden alabilirim?|Where can I buy this?;Sadece bakıyorum.|I'm just looking.;Bunu deneyebilir miyim?|Can I try this on?;Daha büyüğü var mı?|Do you have a bigger one?;Daha küçüğü var mı?|Do you have a smaller one?;Başka rengi var mı?|Do you have it in another color?;Bunu alıyorum.|I'll take it.;Kartla ödeyebilir miyim?|Can I pay by card?;Nakit ödeyeceğim.|I'll pay in cash.;Fiş alabilir miyim?|Can I have the receipt?;Poşet alabilir miyim?|Can I have a bag?",
+"Restoran ve kafe":"İki kişilik masa lütfen.|A table for two, please.;Menüyü alabilir miyim?|Can I see the menu?;Ne önerirsiniz?|What do you recommend?;Sipariş vermek istiyorum.|I'd like to order.;Bir çay lütfen.|One tea, please.;Su alabilir miyim?|Can I have some water?;Ben et yemiyorum.|I don't eat meat.;Çok lezzetli!|It's delicious!;Hesabı alabilir miyim?|Can I have the bill?;Paket yapabilir misiniz?|Can I get this to go?;Afiyet olsun!|Enjoy your meal!",
+"Otel":"Rezervasyonum var.|I have a reservation.;Boş odanız var mı?|Do you have a free room?;Bir gecelik ne kadar?|How much is it per night?;Kahvaltı dahil mi?|Is breakfast included?;Wi-Fi şifresi ne?|What's the Wi-Fi password?;Odam temizlenebilir mi?|Can my room be cleaned?;Klima çalışmıyor.|The air conditioning doesn't work.;Saat kaçta çıkış yapmalıyım?|What time is check-out?;Bir taksi çağırır mısınız?|Can you call a taxi?",
+"Ulaşım":"Bir bilet lütfen.|One ticket, please.;Gidiş-dönüş bilet.|A round-trip ticket.;Tren saat kaçta kalkıyor?|What time does the train leave?;Bu koltuk boş mu?|Is this seat free?;Havalimanına gitmek istiyorum.|I want to go to the airport.;Beni buraya götürür müsünüz?|Can you take me here?;Ne kadar sürer?|How long does it take?;Burada durur musunuz?|Can you stop here?;Uçağım rötar yaptı.|My flight is delayed.;Bavulum kayboldu.|My luggage is lost.",
+"Sağlık ve acil":"Yardım edin!|Help!;Doktora ihtiyacım var.|I need a doctor.;Ambulans çağırın!|Call an ambulance!;Polisi arayın!|Call the police!;Hastayım.|I'm sick.;Başım ağrıyor.|I have a headache.;Midem bulanıyor.|I feel sick.;Ateşim var.|I have a fever.;Burası acıyor.|It hurts here.;Alerjim var.|I have an allergy.;En yakın hastane nerede?|Where is the nearest hospital?;Telefonumu kaybettim.|I lost my phone.;Cüzdanım çalındı.|My wallet was stolen.",
+"Ev ve aile":"Kahvaltı hazır.|Breakfast is ready.;Acıktım.|I'm hungry.;Susadım.|I'm thirsty.;Yoruldum.|I'm tired.;Uyumaya gidiyorum.|I'm going to bed.;Kalktın mı?|Are you up?;Eve geldim!|I'm home!;Kapıyı kapatır mısın?|Can you close the door?;Işığı aç lütfen.|Turn on the light, please.;Seni seviyorum.|I love you.;Yemek ne?|What's for dinner?;Bugün ne yapıyoruz?|What are we doing today?",
+"İş ve okul":"Geç kaldım, özür dilerim.|Sorry, I'm late.;Toplantı saat kaçta?|What time is the meeting?;Bana e-posta gönderir misin?|Can you send me an email?;Bir sorum var.|I have a question.;Bitirdim.|I'm done.;Yardıma ihtiyacım var.|I need some help.;Bugün izinliyim.|I'm off today.;Ödevimi yaptım.|I did my homework.;Kolay gelsin.|Good luck with your work.",
+"Telefon":"Alo?|Hello?;Kim arıyor?|Who's calling?;Ahmet ile görüşebilir miyim?|Can I speak to Ahmet?;Bir dakika bekleyin.|Hold on a minute.;Sizi sonra arayacağım.|I'll call you back.;Sesiniz gelmiyor.|I can't hear you.;Mesaj bırakabilir miyim?|Can I leave a message?;Numaranız ne?|What's your number?",
+"Zaman ve hava":"Saat kaç?|What time is it?;Saat üç.|It's three o'clock.;Bugün günlerden ne?|What day is it today?;Hava nasıl?|What's the weather like?;Hava çok sıcak.|It's very hot.;Hava soğuk.|It's cold.;Yağmur yağıyor.|It's raining.;Ne zaman?|When?;Şimdi değil.|Not now.;Birazdan.|In a minute.",
+"Duygu ve fikir":"Bence...|I think...;Katılıyorum.|I agree.;Katılmıyorum.|I disagree.;Harika!|Great!;Çok güzel!|That's nice!;Ciddi misin?|Are you serious?;Şaka yapıyorum.|I'm joking.;Endişelenme.|Don't worry.;Merak etme, hallederim.|Don't worry, I'll handle it.;Çok mutluyum.|I'm very happy.;Canım sıkkın.|I'm upset.;Fark etmez.|It doesn't matter.;Bence de.|I think so too."
+};
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+function say(t){try{const u=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,""));u.lang="en-US";u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+let S={tab:"words",wc:"Meyveler",dc:"Selamlaşma",ps:{}};
+try{Object.assign(S,JSON.parse(localStorage.getItem("eng2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("eng2",JSON.stringify(S))}catch(e){}};
+
+/* 1 Kelimeler */
+const total=words.reduce((a,[,l])=>a+l.length,0);
+function rWords(){const q=$("search").value.trim().toLocaleLowerCase("tr");
+ $("wcats").innerHTML=["Tümü",...words.map(w=>w[0])].map(c=>`<button aria-pressed="${c===S.wc}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ let list=[];for(const[c,l]of words)if(q||S.wc==="Tümü"||S.wc===c)list.push(...l);
+ if(q)list=list.filter(w=>w[1].toLocaleLowerCase("tr").includes(q)||w[2].toLowerCase().includes(q));
+ $("wcount").textContent=list.length+" kelime gösteriliyor · toplam "+total+" kelime, "+words.length+" konu";
+ $("wgrid").innerHTML=list.map(w=>`<button class="w" data-en="${esc(w[2])}"><span class="e">${w[0]}</span><span class="t">${esc(w[1])}</span><span class="n">${esc(w[2])}</span></button>`).join("")}
+$("wcats").onclick=e=>{const b=e.target.closest("button");if(b){S.wc=b.dataset.c;$("search").value="";rWords();save()}};
+$("search").oninput=rWords;
+$("wgrid").onclick=e=>{const b=e.target.closest(".w");if(b)say(b.dataset.en)};
+
+/* 2 Kalıplar */
+function rPat(){$("plist").innerHTML=PT.map((p,i)=>{const k=S.ps[i]??0;return`<div class="p"><h3>${esc(p[0])}: ${esc(p[1])}</h3><p class="tm">Kelimeyi değiştir:</p><select data-i="${i}" aria-label="${esc(p[1])}">${SL[p[4]].map((s,j)=>`<option value="${j}"${j==k?" selected":""}>${esc(s[0])} — ${esc(s[1])}</option>`).join("")}</select><div class="out" id="o${i}"></div></div>`}).join("");PT.forEach((p,i)=>out(i))}
+function out(i){const p=PT[i],s=SL[p[4]][S.ps[i]??0],en=p[2].replace("{x}",s[0]),tr=p[3].replaceAll("{x}",s[1]);$("o"+i).innerHTML=`<div><div class="en">${esc(en)}</div><div class="trs">${esc(tr)}</div></div><button class="sp" data-en="${esc(en)}" aria-label="Dinle">🔊</button>`}
+$("plist").onchange=e=>{const i=e.target.dataset.i;S.ps[i]=+e.target.value;out(i);save()};
+$("plist").onclick=e=>{const b=e.target.closest(".sp");if(b)say(b.dataset.en)};
+
+/* 3 Günlük */
+function rDaily(){const cats=Object.keys(DL);$("dcats").innerHTML=cats.map(c=>`<button aria-pressed="${c===S.dc}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+ $("dlist").innerHTML=(DL[S.dc]||DL.Selamlaşma).split(";").map(x=>x.split("|")).map(([t,e])=>`<div class="ph"><div><div class="trs">${esc(t)}</div><div class="en">${esc(e)}</div></div><button class="sp" data-en="${esc(e)}" aria-label="Dinle">🔊</button></div>`).join("")}
+$("dcats").onclick=e=>{const b=e.target.closest("button");if(b){S.dc=b.dataset.c;rDaily();save()}};
+$("dlist").onclick=e=>{const b=e.target.closest(".sp");if(b)say(b.dataset.en)};
+
+/* 4 Seviye testi */
+const LV=[["A1","Başlangıç","Selamlaşma, kendini tanıtma, çok basit kelime ve cümleler.","#2a9d8f"],["A2","Temel","Alışveriş, yol sorma, ailen ve işin hakkında kısa konuşmalar.","#52b788"],["B1","Orta","Seyahatte rahat iletişim, deneyim ve planlarını anlatma.","#ffb703"],["B2","Orta üstü","Yabancılarla akıcı sohbet, haber ve dizileri büyük ölçüde anlama.","#fb8500"],["C1","İleri","Zor metinleri anlama, iş ve eğitimde rahat ve esnek kullanım.","#e63946"],["C2","Ustalık","Neredeyse ana dili gibi; her konuyu ince ayrıntısıyla anlama.","#9d0208"]];
+const TQ=[
+["A1","I ___ a student.",["am","is","are","be"]],["A1","'Elma' İngilizcede nedir?",["apple","orange","bread","egg"]],["A1","She ___ two brothers.",["has","have","is","am"]],["A1","___ is your name?",["What","Where","Who","How"]],["A1","'Good night' ne demek?",["İyi geceler","Günaydın","İyi akşamlar","Hoşça kal"]],
+["A2","I ___ to the cinema yesterday.",["went","go","goes","going"]],["A2","There aren't ___ apples left.",["any","some","a","much"]],["A2","He is ___ than his brother.",["taller","tall","tallest","more tall"]],["A2","What ___ you doing now?",["are","do","is","did"]],["A2","I have lived here ___ 2015.",["since","for","from","at"]],
+["B1","If it rains, we ___ at home.",["will stay","stayed","would stay","stay will"]],["B1","I'm not used to ___ up early.",["getting","get","got","have got"]],["B1","The book ___ by millions of people.",["has been read","has read","was reading","reads"]],["B1","She asked me where I ___.",["lived","do live","live","am living"]],["B1","You ___ smoke here. It's forbidden.",["mustn't","don't have to","needn't","shouldn't to"]],
+["B2","If I ___ more time, I would learn Spanish.",["had","have","would have","will have"]],["B2","By the time we arrived, the film ___.",["had already started","already started","has already started","was already start"]],["B2","I wish I ___ that to her.",["hadn't said","didn't say","haven't said","wouldn't say"]],["B2","He denied ___ the money.",["taking","to take","take","to have take"]],["B2","'Put off' ne demek?",["ertelemek","giymek","söndürmek","kaldırmak"]],
+["C1","Hardly ___ the house when it started to rain.",["had I left","I had left","I left","did I left"]],["C1","She's ___ to win the award; everyone expects it.",["bound","due","about","apt"]],["C1","'Meticulous' ne demek?",["titiz","dikkatsiz","utangaç","hızlı"]],["C1","Not only ___ late, but he also forgot the tickets.",["was he","he was","he is","did he"]],["C1","It's high time we ___ a decision.",["made","make","will make","have made"]],
+["C2","'To be at loggerheads' ne demek?",["şiddetle anlaşmazlık içinde olmak","çok yorgun olmak","birine hayran olmak","sorumluluktan kaçmak"]],["C2","Little ___ that he was being watched.",["did he know","he knew","he did know","knew he"]],["C2","'Ubiquitous' ne demek?",["her yerde bulunan","nadir","geçici","belirsiz"]],["C2","The proposal was rejected, ___ its obvious merits.",["notwithstanding","nevertheless","whereas","albeit"]],["C2","'Ostensibly' ne demek?",["görünüşte","kesinlikle","gizlice","nadiren"]]
+];
+let T=null;
+const shuf=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(x=>x[1]);
+function rLv(me){$("lv").innerHTML=LV.map(l=>`<div class="lvl${l[0]===me?" me":""}"><b style="background:${l[3]}">${l[0]}</b><div><strong>${l[1]}</strong>${l[0]===me?" · <strong>senin seviyen</strong>":""}<br><span class="tm">${l[2]}</span></div></div>`).join("");
+ const h=S.hist||[];$("hist").innerHTML=h.length?`<p class="tm" style="margin-top:14px">Önceki sonuçların:</p>`+h.slice(-8).reverse().map(r=>`<div>${esc(r.d)} — <b>${esc(r.l)}</b> (${r.s}/30)</div>`).join(""):""}
+function tShow(){const q=TQ[T.i];T.done=false;$("tbar").style.width=(T.i/TQ.length*100)+"%";$("tinfo").textContent=`Soru ${T.i+1} / ${TQ.length} · ${q[0]} seviyesi`;$("tquest").textContent=q[1];$("tmsg").textContent="";$("tnext").hidden=true;$("topts").innerHTML=shuf(q[2]).map(o=>`<button class="opt" data-a="${esc(o)}">${esc(o)}</button>`).join("")}
+$("tgo").onclick=()=>{T={i:0,c:{}};$("tstart").hidden=$("tres").hidden=true;$("tq").hidden=false;tShow()};
+$("topts").onclick=e=>{const b=e.target.closest(".opt");if(!b||T.done)return;T.done=true;const q=TQ[T.i],ok=b.dataset.a===q[2][0];if(ok){T.c[q[0]]=(T.c[q[0]]||0)+1;b.classList.add("good");$("tmsg").textContent="Doğru!"}else{b.classList.add("bad");[...$("topts").children].find(x=>x.dataset.a===q[2][0]).classList.add("good");$("tmsg").textContent="Doğrusu: "+q[2][0]}$("tnext").hidden=false;$("tnext").textContent=T.i+1<TQ.length?"Sonraki soru →":"Sonucu gör"};
+$("tnext").onclick=()=>{T.i++;if(T.i<TQ.length)return tShow();
+ let lev="A1'in altı",sum=0;for(const l of LV){const c=T.c[l[0]]||0;sum+=c;if(c>=3&&(lev===LV[LV.indexOf(l)-1]?.[0]||l[0]==="A1"))lev=l[0]}
+ const d=new Date(),ds=d.getDate()+"."+(d.getMonth()+1)+"."+d.getFullYear();(S.hist=S.hist||[]).push({d:ds,l:lev,s:sum});save();
+ const L=LV.find(l=>l[0]===lev),nx=LV[LV.indexOf(L)+1];
+ $("tq").hidden=true;$("tres").hidden=false;$("tstart").hidden=false;
+ $("tres").innerHTML=`<p class="tm">Senin seviyen</p><div class="big2">${esc(lev)}</div><h3>${L?esc(L[1]):"Başlangıç öncesi"}</h3><p>${L?esc(L[2]):"Kelimeler ve Günlük cümleler bölümünden başla."}</p><p><b>${sum}/30</b> doğru · `+LV.map(l=>`${l[0]}: ${T.c[l[0]]||0}/5`).join(" · ")+`</p><p class="tm">${nx?"Sıradaki hedef: "+nx[0]+" ("+nx[1]+"). ":""}Bir seviyeyi geçmek için o seviyede en az 3/5 doğru gerekir. Bu kısa bir tahmindir, resmi sınav değildir.</p>`;
+ rLv(lev);$("tres").scrollIntoView({behavior:"smooth"})};
+rLv((S.hist||[]).at(-1)?.l);
+
+/* 5 Oyun */
+const GS=Object.values(DL).flatMap(v=>v.split(";").map(x=>x.split("|"))).filter(([t,e])=>!e.includes("...")).map(([t,e])=>({t,e,w:e.split(" ")})).filter(x=>x.w.length>=2);
+let G=null;
+const norm=w=>w.toLowerCase().replace(/[.,!?]/g,"");
+function gPick(){const mx=1+G.lv+1,pool=GS.filter(x=>x.w.length<=mx&&x.w.length>=Math.min(mx-2,4)&&!G.seen.includes(x.e));const p=pool.length?pool:GS;return p[Math.floor(Math.random()*p.length)]}
+function gNew(){G.q=gPick();G.seen.push(G.q.e);G.ans=[];G.done=false;G.tiles=shuf(G.q.w.map((w,i)=>({w,i})));$("gtr").textContent=G.q.t;$("gmsg").textContent="";$("gnext").hidden=true;$("gok").disabled=false;gDraw()}
+function gDraw(){$("gsc").textContent=G.sc;$("glv").textContent=G.lv;$("gstk").textContent=G.stk;$("glife").textContent="❤️".repeat(G.life)+"🤍".repeat(3-G.life);
+ $("gtiles").innerHTML=G.tiles.map((t,k)=>`<button class="tile${G.ans.includes(k)?" used":""}" data-k="${k}">${esc(t.w)}</button>`).join("");
+ $("gans").innerHTML=G.ans.map(k=>`<button class="tile" data-k="${k}">${esc(G.tiles[k].w)}</button>`).join("")}
+$("gplay").onclick=()=>{G={sc:0,lv:1,stk:0,life:3,seen:[],n:0};$("gstart").hidden=$("gover").hidden=true;$("gbox").hidden=false;gNew()};
+$("gtiles").onclick=e=>{const b=e.target.closest(".tile");if(!b||G.done)return;const k=+b.dataset.k;if(!G.ans.includes(k)){G.ans.push(k);gDraw()}};
+$("gans").onclick=e=>{const b=e.target.closest(".tile");if(!b||G.done)return;G.ans=G.ans.filter(k=>k!==+b.dataset.k);gDraw()};
+$("gundo").onclick=()=>{if(!G.done){G.ans.pop();gDraw()}};
+$("ghint").onclick=()=>{if(G.done)return;const want=G.q.w;let i=0;while(i<G.ans.length&&norm(G.tiles[G.ans[i]].w)===norm(want[i]))i++;G.ans=G.ans.slice(0,i);if(i<want.length){const k=G.tiles.findIndex((t,j)=>!G.ans.includes(j)&&norm(t.w)===norm(want[i]));if(k>=0)G.ans.push(k)}G.sc=Math.max(0,G.sc-5);gDraw()};
+$("gok").onclick=()=>{if(G.done||!G.ans.length)return;const got=G.ans.map(k=>norm(G.tiles[k].w)).join(" "),ok=got===G.q.w.map(norm).join(" ");
+ if(ok){G.done=true;G.stk++;G.n++;S.gtot=(S.gtot||0)+1;G.sc+=10*G.q.w.length+(G.stk>=3?10:0);if(G.n%4===0)G.lv++;$("gmsg").textContent=G.stk>=3?"Harika! Seri bonusu +10 🔥":"Doğru! 🎉";say(G.q.e);$("gnext").hidden=false;$("gok").disabled=true}
+ else{G.life--;G.stk=0;if(G.life<=0){G.done=true;gDraw();return gEnd()}$("gmsg").textContent="Olmadı, tekrar dene. Kalan can: "+G.life}
+ gDraw()};
+$("gnext").onclick=gNew;
+function gEnd(){const best=G.sc>(S.ghi||0);if(best)S.ghi=G.sc;save();$("gbox").hidden=true;$("gover").hidden=false;$("gstart").hidden=false;$("ghi").textContent=S.ghi||0;$("gtot").textContent=S.gtot||0;
+ $("gover").innerHTML=`<h3>Oyun bitti</h3><div class="big2">${G.sc}</div><p>${best?"Yeni rekor! 🏆":"Puan"} · ${G.n} cümle kurdun · seviye ${G.lv}</p><p class="tm">Son cümlenin doğrusu: <b>${esc(G.q.e)}</b> (${esc(G.q.t)})</p>`}
+$("ghi").textContent=S.ghi||0;$("gtot").textContent=S.gtot||0;
+
+/* Balon oyunu */
+$("bcat").innerHTML=["Tümü",...words.map(w=>w[0])].map(c=>`<option>${esc(c)}</option>`).join("");
+let B=null;
+function bPool(){const c=$("bcat").value;return c==="Tümü"?words.flatMap(w=>w[1]):words.find(w=>w[0]===c)[1]}
+function bRound(){const pool=bPool();const t=pool[Math.floor(Math.random()*pool.length)];const others=shuf(pool.filter(w=>w[0]!==t[0]&&w[2]!==t[2]));const n=Math.min(5,others.length);B.t=t;$("bem").textContent=t[0];$("btr").textContent="("+t[1]+")";
+ const sky=$("sky"),W=sky.clientWidth,H=sky.clientHeight,d=Math.max(84,Math.min(118,W/4));sky.innerHTML="";B.bs=shuf([t,...others.slice(0,n)]).map((w,i)=>{const el=document.createElement("button");el.className="bub";el.style.setProperty("--d",d+"px");el.textContent=w[2];el.dataset.ok=w===t?"1":"";sky.appendChild(el);
+  const a=Math.random()*Math.PI*2,v=(.6+Math.random()*.6)*(1+B.sc/200);return{el,x:Math.random()*(W-d),y:Math.random()*(H-d),vx:Math.cos(a)*v,vy:Math.sin(a)*v,d}})}
+function bLoop(){if(!B||B.over)return;const sky=$("sky"),W=sky.clientWidth,H=sky.clientHeight;for(const b of B.bs){b.x+=b.vx;b.y+=b.vy;if(b.x<0||b.x>W-b.d)b.vx*=-1;if(b.y<0||b.y>H-b.d)b.vy*=-1;b.x=Math.max(0,Math.min(W-b.d,b.x));b.y=Math.max(0,Math.min(H-b.d,b.y));b.el.style.transform=`translate(${b.x}px,${b.y}px)`}B.raf=requestAnimationFrame(bLoop)}
+$("sky").onclick=e=>{const el=e.target.closest(".bub");if(!el||B.over||B.wait)return;
+ if(el.dataset.ok){B.stk++;B.sc+=10+(B.stk>=3?5:0);el.classList.add("pop");say(B.t[2]);$("bmsg").textContent=B.stk>=3?"Seri! +15 🔥":"Doğru! +10";B.wait=true;setTimeout(()=>{B.wait=false;if(!B.over)bRound()},350)}
+ else{B.stk=0;B.sc=Math.max(0,B.sc-5);el.classList.remove("no");void el.offsetWidth;el.classList.add("no");$("bmsg").textContent="O "+el.textContent+". −5";B.miss.push(B.t)}
+ $("bsc").textContent=B.sc;$("bstk").textContent=B.stk};
+$("bplay").onclick=()=>{B={sc:0,stk:0,time:60,over:false,miss:[]};$("bstart").hidden=$("bover").hidden=true;$("bbox").hidden=false;$("bsc").textContent=0;$("bstk").textContent=0;$("btime").textContent=60;$("bmsg").textContent="";bRound();bLoop();
+ B.iv=setInterval(()=>{B.time--;$("btime").textContent=B.time;if(B.time<=0)bEnd()},1000)};
+function bEnd(){B.over=true;clearInterval(B.iv);cancelAnimationFrame(B.raf);const best=B.sc>(S.bhi||0);if(best)S.bhi=B.sc;save();$("bhi").textContent=S.bhi||0;$("bbox").hidden=true;$("bstart").hidden=false;$("bover").hidden=false;
+ const m=[...new Map(B.miss.map(w=>[w[2],w])).values()];
+ $("bover").innerHTML=`<h3>Süre doldu!</h3><div class="big2">${B.sc}</div><p>${best?"Yeni rekor! 🏆":"Puan"}</p>`+(m.length?`<p class="tm">Tekrar et:</p>`+m.map(w=>`<div>${w[0]} ${esc(w[1])} = <b>${esc(w[2])}</b></div>`).join(""):"")}
+$("bhi").textContent=S.bhi||0;
+
+/* 6 Yazma */
+const HARD=[["night","gece","gh okunmaz: n-i-g-h-t"],["light","ışık","gh okunmaz: l-i-g-h-t"],["right","sağ / doğru","gh okunmaz: r-i-g-h-t"],["tonight","bu gece","to + night"],["midnight","gece yarısı","mid + night"],["eight","sekiz","e-i-g-h-t"],["high","yüksek","h-i-g-h"],["daughter","kız evlat","augh: d-a-u-g-h-t-e-r"],["thought","düşündü","ough: t-h-o-u-g-h-t"],["through","içinden","ough: t-h-r-o-u-g-h"],["enough","yeterli","gh = f sesi"],["laugh","gülmek","gh = f sesi"],["girl","kız","ir: g-i-r-l"],["girls","kızlar","girl + s"],["first","birinci","ir: f-i-r-s-t"],["bird","kuş","ir: b-i-r-d"],["shirt","gömlek","ir: s-h-i-r-t"],["world","dünya","or: w-o-r-l-d"],["work","iş","or: w-o-r-k"],["word","kelime","or: w-o-r-d"],["nurse","hemşire","ur: n-u-r-s-e"],["Thursday","Perşembe","ur: T-h-u-r-s-d-a-y"],["know","bilmek","k okunmaz: k-n-o-w"],["knife","bıçak","k okunmaz: k-n-i-f-e"],["write","yazmak","w okunmaz: w-r-i-t-e"],["wrong","yanlış","w okunmaz: w-r-o-n-g"],["answer","cevap","w okunmaz: a-n-s-w-e-r"],["listen","dinlemek","t okunmaz: l-i-s-t-e-n"],["hour","saat","h okunmaz: h-o-u-r"],["Wednesday","Çarşamba","d okunmaz: W-e-d-n-e-s-d-a-y"],["friend","arkadaş","ie: f-r-i-e-n-d"],["people","insanlar","eo: p-e-o-p-l-e"],["because","çünkü","b-e-c-a-u-s-e"],["beautiful","güzel","eau: b-e-a-u-t-i-f-u-l"],["which","hangi","wh: w-h-i-c-h"],["where","nerede","wh: w-h-e-r-e"],["what","ne","wh: w-h-a-t"],["there","orada","t-h-e-r-e"],["their","onların","t-h-e-i-r"],["they're","onlar (they are)","kesme işareti"],["Wednesday","Çarşamba","W-e-d-n-e-s-d-a-y"],["children","çocuklar","child + ren"],["women","kadınlar","woman → women"],["breakfast","kahvaltı","break + fast"],["tomorrow","yarın","tek m, çift r"],["coffee","kahve","çift f, çift e"],["address","adres","çift d, çift s"],["different","farklı","çift f"],["really","gerçekten","çift l"],["usually","genellikle","u-s-u-a-l-l-y"],["English","İngilizce","büyük E ile"],["I'm","ben ...im (I am)","büyük I + kesme"],["don't","yapma (do not)","kesme işareti"],["can't","yapamam (cannot)","kesme işareti"]];
+const allW=words.flatMap(w=>w[1]).map(w=>[w[2],w[1],""]);
+const allC=Object.values(DL).flatMap(v=>v.split(";").map(x=>x.split("|"))).filter(x=>!x[1].includes("...")).map(([t,e])=>[e,t,""]);
+const pad=n=>String(n).padStart(2,"0");
+const dnow=new Date(),dkey=dnow.getFullYear()+"-"+pad(dnow.getMonth()+1)+"-"+pad(dnow.getDate());
+const uniq=a=>[...new Map(a.map(x=>[x[0],x])).values()],HU=uniq(HARD);
+function dayList(n){let seed=n*7919+13;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff};
+ const pickN=(a,c)=>{const x=a.slice(),o=[];while(o.length<c&&x.length)o.push(x.splice(Math.floor(rnd()*x.length),1)[0]);return o};
+ return[["Zor kelimeler — her birini 5 kez yaz",pickN(HU,8).map(w=>[w[0]+" — "+w[1],w[2]])],
+ ["Yeni kelimeler — her birini 3 kez yaz",pickN(allW,10).map(w=>[w[0]+" — "+w[1],""])],
+ ["Kalıplar — her kalıpla 3 farklı cümle yaz",pickN(PT,4).map(p=>[p[1],"Örnek: "+p[2].replace("{x}",SL[p[4]][0][0])])],
+ ["Cümleler — her cümleyi 2 kez yaz",pickN(allC,6).map(c=>[c[0],c[1]])],
+ ["Son adım — kendin yaz",[["Bugün ne yaptığını 3 kısa İngilizce cümleyle yaz.","Örnek: I went to work. I drank coffee. I learned new words."]]]]}
+/* Plan: P.day = bugünün ders günü, P.n = bugün açılan gün sayısı, P.carry = devreden dakika, P.sec = bugün çalışılan saniye */
+const P=S.plan=Object.assign({day:1,n:1,carry:0,sec:0,goal:15,date:dkey},S.plan||{});
+S.yd=S.yd||{};
+if(P.date!==dkey){const need=(P.goal+P.carry)*60,miss=Math.max(0,need-P.sec);
+ P.carry=Math.min(30,Math.ceil(miss/60));
+ const total=[...Array(P.n)].reduce((a,_,i)=>a+dayList(P.day+i).reduce((x,g)=>x+g[1].length,0),0),done=Object.keys(S.yd).filter(k=>+k.split("-")[0]>=P.day).length;
+ if(P.sec>0)P.day+=done>=total*0.6?P.n:Math.max(0,P.n-1);
+ P.n=1;P.sec=0;P.date=dkey;S.yd={};save()}
+const target=()=>(P.goal+P.carry)*60;
+function yHead(){const t=target(),pct=Math.min(100,P.sec/t*100);
+ $("ydate").textContent=dnow.toLocaleDateString("tr-TR",{day:"numeric",month:"long",weekday:"long"});
+ $("yplan").innerHTML=`<div class="gst"><span>Ders günü: <b>${P.day}${P.n>1?"–"+(P.day+P.n-1):""}</b></span><span>Bugünkü hedef: <b>${P.goal+P.carry} dk</b></span></div><p class="tm">${P.carry?`Dünden ${P.carry} dakika devretti (${P.goal} + ${P.carry}). `:""}${P.n>1?`Bugün ${P.n-1} gün önden gidiyorsun 🚀 `:""}${P.sec>=t?"<b>Bugünün hedefi tamam ✓</b> İstersen sonraki günü ekleyip devam et.":""}</p>`;
+ $("ybar").style.width=pct+"%";$("ytime").textContent=pad(Math.floor(P.sec/60))+":"+pad(P.sec%60)}
+$("ygoal").value=P.goal;$("ygoal").onchange=e=>{P.goal=+e.target.value;save();yHead()};
+function yList(){let tot=0;$("ylist").innerHTML=[...Array(P.n)].map((_,di)=>{const d=P.day+di;return`<div class="yh" style="font-size:20px;color:var(--sup)">Gün ${d}</div>`+dayList(d).map(([h,items],gi)=>`<div class="yh">${gi+1}. ${esc(h)}</div>`+items.map((it,ii)=>{tot++;const id=d+"-"+gi+"-"+ii,dn=S.yd[id];return`<label class="yi${dn?" done":""}"><input type="checkbox" data-id="${id}"${dn?" checked":""}><span><b>${esc(it[0])}</b>${it[1]?`<br><span class="tm">${esc(it[1])}</span>`:""}</span></label>`}).join("")).join("")}).join("");$("ycnt").textContent=Object.keys(S.yd).length+" / "+tot;yHead()}
+$("ylist").onchange=e=>{const id=e.target.dataset.id;if(!id)return;if(e.target.checked)S.yd[id]=1;else delete S.yd[id];save();yList()};
+$("ymore").onclick=()=>{P.n++;save();yList();$("ylist").lastElementChild?.scrollIntoView({behavior:"smooth",block:"center"})};
+let yt=null;
+$("ytgo").onclick=()=>{if(yt){clearInterval(yt);yt=null;$("ytgo").textContent="Devam et";return}$("ytgo").textContent="Durdur";yt=setInterval(()=>{P.sec++;if(P.sec%10===0)save();yHead()},1000)};
+addEventListener("pagehide",save);
+$("ycopy").onclick=async()=>{const t=[...Array(P.n)].map((_,di)=>"GÜN "+(P.day+di)+"\n"+dayList(P.day+di).map(([h,it])=>h+"\n"+it.map(i=>"- "+i[0]+(i[1]?" ("+i[1]+")":"")).join("\n")).join("\n\n")).join("\n\n");try{await navigator.clipboard.writeText(t);$("ycopy").textContent="Kopyalandı ✓"}catch(e){$("ycopy").textContent="Kopyalanamadı"}};
+yList();
+let Y=null,yok=0,ybad=0;
+function yNew(){const m=$("ymode").value,src=m==="z"?HARD:m==="k"?allW:allC;Y=src[Math.floor(Math.random()*src.length)];$("yq").textContent=Y[1];$("yrule").textContent=m==="z"?"İpucu için Göster'e bas.":"";$("yin").value="";$("ymsg").textContent="";$("ydiff").innerHTML="";Y.tried=false}
+const cl=x=>x.trim().replace(/\s+/g," ").replace(/[’]/g,"'");
+$("yform").onsubmit=e=>{e.preventDefault();const v=cl($("yin").value),t=cl(Y[0]);if(!v)return;const ok=v.toLowerCase().replace(/[.!?,]/g,"")===t.toLowerCase().replace(/[.!?,]/g,"");
+ if(ok){$("ymsg").textContent="Doğru! 🎉";$("ydiff").innerHTML=`<span class="dg">${esc(t)}</span>`;say(t);if(!Y.tried)yok++}
+ else{$("ymsg").textContent="Biraz hata var. Kırmızı harflere dikkat et, tekrar dene:";$("ydiff").innerHTML=[...t].map((c,i)=>(v[i]||"").toLowerCase()===c.toLowerCase()?`<span class="dg">${esc(c)}</span>`:`<span class="dr">${esc(c)}</span>`).join("");if(!Y.tried)ybad++}
+ Y.tried=true;$("yok").textContent=yok;$("ybad").textContent=ybad};
+$("ysay").onclick=()=>say(Y[0]);$("yshow").onclick=()=>{$("ymsg").textContent=Y[2]||"Doğrusu:";$("ydiff").innerHTML=`<span class="dg">${esc(Y[0])}</span>`};
+$("ynext").onclick=yNew;$("ymode").onchange=yNew;yNew();
+
+function tab(){for(const t of["words","pat","daily","test","game","yaz"]){$("t-"+t).setAttribute("aria-selected",t===S.tab);$("v-"+t).hidden=t!==S.tab}save()}
+for(const t of["words","pat","daily","test","game","yaz"])$("t-"+t).onclick=()=>{S.tab=t;tab()};
+window.claude?.hot?.snapshot?.(()=>S);
+rWords();rPat();rDaily();tab();
+}
+</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+</body>
+</html>
